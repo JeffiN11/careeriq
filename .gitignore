@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# CareerIQ project
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+node_modules/
+dist/
+data/raw/
+data/processed/
+*.pkl
+*.joblib
+*.db
+*.sqlite3
+.DS_Store
+Thumbs.db
