@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerIQ | Salary Intelligence</title>
+    <link rel="stylesheet" href="../dashboard.css">
+    <link rel="stylesheet" href="../salary.css">
+    <script src="../salary.js" defer></script>
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <a href="../index.html" class="logo">
+            Career<span>IQ</span>
+        </a>
+
+        <p class="menu-heading">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="dashboard.html#market-trends">Market Trends</a>
+            <a href="salary.html" class="active">Salary Insights</a>
+            <a href="dashboard.html#career-overview">Explore Careers</a>
+            <a href="dashboard.html#ai-guide">AI Career Guide</a>
+            <a href="../index.html">Back to Home</a>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Salary Intelligence</h1>
+                <p>Discover your earning potential across Canada.</p>
+            </div>
+            <span class="sample-badge">Demo Data</span>
+        </header>
+
+        <section class="information-banner">
+            <h3>Understand Your Market Value</h3>
+            <p>
+                Compare salaries across occupations, provinces
+                and experience levels. All figures are fictional
+                demonstration data.
+            </p>
+        </section>
+
+        <section class="filters">
+
+            <div class="filter-group">
+                <label for="province">Province</label>
+                <select id="province">
+                    <option value="all">All Provinces</option>
+                    <option>Ontario</option>
+                    <option>British Columbia</option>
+                    <option>Alberta</option>
+                    <option>Quebec</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="occupation">Occupation</label>
+                <select id="occupation">
+                    <option value="all">All Occupations</option>
+                    <option>Software Developer</option>
+                    <option>Data Scientist</option>
+                    <option>Data Analyst</option>
+                    <option>IT Support Specialist</option>
+                    <option>Business Analyst</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="experience">Experience</label>
+                <select id="experience">
+                    <option value="all">All Levels</option>
+                    <option value="Entry">Entry Level</option>
+                    <option value="Mid">Mid Level</option>
+                    <option value="Senior">Senior Level</option>
+                </select>
+            </div>
+
+            <button id="apply-filters">Apply Filters</button>
+            <button id="reset-filters" class="reset-button">Reset</button>
+
+        </section>
+
+        <p id="filter-message" aria-live="polite"></p>
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <h3>Average Salary</h3>
+                <h2 id="average-salary">$0</h2>
+                <p>Mean annual salary</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Highest Salary</h3>
+                <h2 id="highest-salary">$0</h2>
+                <p>Highest sample value</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Lowest Salary</h3>
+                <h2 id="lowest-salary">$0</h2>
+                <p>Lowest sample value</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Median Salary</h3>
+                <h2 id="median-salary">$0</h2>
+                <p>Middle salary value</p>
+            </article>
+
+        </section>
+
+        <section class="panel">
+            <h2>Salary by Occupation</h2>
+            <p class="panel-description">Average annual sample salary.</p>
+            <div id="occupation-chart"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Salary by Province</h2>
+            <p class="panel-description">Compare selected provinces.</p>
+            <div id="province-chart"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Salary by Experience</h2>
+            <p class="panel-description">Compare experience levels.</p>
+            <div id="experience-chart"></div>
+        </section>
+
+        <section class="panel">
+
+            <div class="table-header">
+                <h2>Salary Records</h2>
+                <button id="download-csv">Download CSV</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Occupation</th>
+                            <th>Province</th>
+                            <th>Experience</th>
+                            <th>Annual Salary</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salary-table"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer>
+            CareerIQ | Salary Intelligence
+            <br>
+            All salaries are fictional demonstration values in CAD.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
