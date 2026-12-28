@@ -1,0 +1,278 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore career pathways, skills and qualifications with CareerIQ.">
+
+    <title>CareerIQ | Career Exploration</title>
+
+    <link rel="stylesheet" href="../dashboard.css">
+    <link rel="stylesheet" href="../career.css">
+
+    <script src="../career.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <a href="../index.html" class="logo">
+            Career<span>IQ</span>
+        </a>
+
+        <p class="menu-heading">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html">Dashboard</a>
+
+            <a href="dashboard.html#market-trends">
+                Market Trends
+            </a>
+
+            <a href="salary.html">Salary Insights</a>
+
+            <a href="career.html" class="active">
+                Explore Careers
+            </a>
+
+            <a href="dashboard.html#ai-guide">
+                AI Career Guide
+            </a>
+
+            <a href="../index.html">Back to Home</a>
+
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Career Exploration</h1>
+
+                <p>
+                    Discover opportunities, understand
+                    requirements and plan your future.
+                </p>
+            </div>
+
+            <span class="sample-badge">
+                Illustrative Profiles
+            </span>
+
+        </header>
+
+        <section class="career-banner">
+
+            <span class="eyebrow">
+                CAREER INTELLIGENCE
+            </span>
+
+            <h2>Build Your Professional Future</h2>
+
+            <p>
+                Explore occupations, identify essential
+                skills and discover potential career
+                progression opportunities.
+            </p>
+
+        </section>
+
+        <section class="career-filters">
+
+            <div class="filter-group search-group">
+
+                <label for="career-search">
+                    Search Careers
+                </label>
+
+                <input
+                    type="search"
+                    id="career-search"
+                    placeholder="Search job titles or skills..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <div class="filter-group">
+
+                <label for="career-category">
+                    Category
+                </label>
+
+                <select id="career-category">
+
+                    <option value="all">
+                        All Categories
+                    </option>
+
+                    <option value="Technology">
+                        Technology
+                    </option>
+
+                    <option value="Data and AI">
+                        Data and AI
+                    </option>
+
+                    <option value="Business">
+                        Business
+                    </option>
+
+                    <option value="Cybersecurity">
+                        Cybersecurity
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="filter-group">
+
+                <label for="career-level">
+                    Typical Entry Barrier
+                </label>
+
+                <select id="career-level">
+
+                    <option value="all">
+                        All Levels
+                    </option>
+
+                    <option value="Foundational">
+                        Foundational
+                    </option>
+
+                    <option value="Intermediate">
+                        Intermediate
+                    </option>
+
+                    <option value="Advanced">
+                        Advanced
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button id="reset-careers">
+                Reset Filters
+            </button>
+
+        </section>
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <h3>Career Profiles</h3>
+                <h2 id="total-careers">0</h2>
+                <p>Available occupations</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Career Categories</h3>
+                <h2 id="total-categories">0</h2>
+                <p>Professional fields</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Technical Skills</h3>
+                <h2 id="total-skills">0</h2>
+                <p>Unique skills identified</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Matching Careers</h3>
+                <h2 id="matching-careers">0</h2>
+                <p>Current search results</p>
+            </article>
+
+        </section>
+
+        <section class="career-results">
+
+            <div class="results-heading">
+
+                <div>
+                    <h2>Explore Occupations</h2>
+
+                    <p id="results-message"
+                       aria-live="polite">
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="career-grid"
+                 class="career-grid">
+            </div>
+
+        </section>
+
+        <footer>
+
+            <p>CareerIQ | Career Exploration</p>
+
+            <p>
+                Career profiles are illustrative.
+                Actual requirements vary by employer.
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- Career Profile Modal -->
+
+<dialog id="career-modal"
+        class="career-modal"
+        aria-labelledby="modal-title">
+
+    <div class="modal-header">
+
+        <div>
+            <span id="modal-category"
+                  class="category-label">
+            </span>
+
+            <h2 id="modal-title"></h2>
+        </div>
+
+        <button id="close-modal"
+                class="close-modal"
+                aria-label="Close career profile">
+            Close
+        </button>
+
+    </div>
+
+    <div id="modal-content"></div>
+
+    <div class="modal-footer">
+
+        <a id="modal-salary-link"
+           href="salary.html"
+           class="salary-link">
+            Explore Salary Insights
+        </a>
+
+    </div>
+
+</dialog>
+
+</body>
+
+</html>
