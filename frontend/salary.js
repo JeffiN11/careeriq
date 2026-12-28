@@ -1,4 +1,4 @@
-﻿// CareerIQ Salary Intelligence
+// CareerIQ Salary Intelligence
 // All records are fictional demonstration data.
 
 const salaryData = [

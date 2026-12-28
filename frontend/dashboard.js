@@ -1,288 +1,339 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
+// CareerIQ Dashboard
+// Fictional sample data for development only
+
+const careerData = [
+    {
+        occupation: "software",
+        title: "Software Developer",
+        province: "ontario",
+        location: "Ontario",
+        salary: 85000,
+        jobs: 2400,
+        growth: 5.2
+    },
+    {
+        occupation: "data",
+        title: "Data Scientist",
+        province: "ontario",
+        location: "Ontario",
+        salary: 95000,
+        jobs: 1200,
+        growth: 6.4
+    },
+    {
+        occupation: "support",
+        title: "IT Support Specialist",
+        province: "ontario",
+        location: "Ontario",
+        salary: 55000,
+        jobs: 1800,
+        growth: 3.1
+    },
+    {
+        occupation: "software",
+        title: "Software Developer",
+        province: "bc",
+        location: "British Columbia",
+        salary: 88000,
+        jobs: 1600,
+        growth: 4.8
+    },
+    {
+        occupation: "data",
+        title: "Data Scientist",
+        province: "bc",
+        location: "British Columbia",
+        salary: 92000,
+        jobs: 800,
+        growth: 5.5
+    },
+    {
+        occupation: "support",
+        title: "IT Support Specialist",
+        province: "alberta",
+        location: "Alberta",
+        salary: 58000,
+        jobs: 950,
+        growth: 3.6
+    },
+    {
+        occupation: "software",
+        title: "Software Developer",
+        province: "quebec",
+        location: "Quebec",
+        salary: 78000,
+        jobs: 1400,
+        growth: 4.3
+    },
+    {
+        occupation: "data",
+        title: "Data Scientist",
+        province: "alberta",
+        location: "Alberta",
+        salary: 89000,
+        jobs: 650,
+        growth: 5.1
+    }
+];
+
+
+// Format numbers as Canadian currency
+
+function formatCurrency(amount) {
+
+    return new Intl.NumberFormat("en-CA", {
+        style: "currency",
+        currency: "CAD",
+        maximumFractionDigits: 0
+    }).format(amount);
+
+}
+
+
+// Update statistics cards
+
+function updateStatistics(data) {
+
+    const totalJobs = data.reduce(
+        (total, item) => total + item.jobs, 0
+    );
+
+    const averageSalary = data.length
+        ? data.reduce(
+            (total, item) => total + item.salary, 0
+        ) / data.length
+        : 0;
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    const averageGrowth = data.length
+        ? data.reduce(
+            (total, item) => total + item.growth, 0
+        ) / data.length
+        : 0;
 
-    <title>CareerIQ | Dashboard</title>
+    const occupations = new Set(
+        data.map(item => item.occupation)
+    );
 
-    <link rel="stylesheet" href="../dashboard.css">
+    document.getElementById("total-jobs")
+        .textContent = totalJobs.toLocaleString("en-CA");
 
-    <script src="../dashboard.js" defer></script>
-</head>
+    document.getElementById("average-salary")
+        .textContent = formatCurrency(averageSalary);
 
-<body>
+    document.getElementById("market-growth")
+        .textContent = averageGrowth.toFixed(1) + "%";
 
-    <div class="dashboard-layout">
+    document.getElementById("occupation-count")
+        .textContent = occupations.size;
 
-        <!-- Sidebar -->
+}
 
-        <aside class="sidebar">
 
-            <a href="../index.html" class="logo">
-                Career<span>IQ</span>
-            </a>
+// Group records by occupation
 
-            <p class="menu-heading">WORKSPACE</p>
+function groupByOccupation(data) {
 
-            <nav class="sidebar-nav">
+    const groups = {};
 
-                <a href="dashboard.html" class="active">
-                    📊 Dashboard
-                </a>
+    data.forEach(item => {
 
-                <a href="#market-trends">
-                    📈 Market Trends
-                </a>
+        if (!groups[item.occupation]) {
 
-                <a href="#salary-overview">
-                    💰 Salary Insights
-                </a>
+            groups[item.occupation] = {
+                title: item.title,
+                jobs: 0,
+                salary: 0,
+                count: 0
+            };
 
-                <a href="#career-overview">
-                    💼 Explore Careers
-                </a>
+        }
 
-                <a href="#ai-guide">
-                    🤖 AI Career Guide
-                </a>
+        groups[item.occupation].jobs += item.jobs;
+        groups[item.occupation].salary += item.salary;
+        groups[item.occupation].count += 1;
 
-                <a href="../index.html">
-                    🏠 Back to Home
-                </a>
+    });
 
-            </nav>
+    return Object.values(groups);
 
-        </aside>
+}
 
-        <!-- Main Dashboard -->
 
-        <main class="main-content">
+// Generate charts
 
-            <header class="dashboard-header">
+function updateChart(data, containerId, type) {
 
-                <div>
-                    <h1>Career Dashboard</h1>
+    const container = document.getElementById(containerId);
 
-                    <p>
-                        Explore the Canadian labour market
-                    </p>
-                </div>
+    container.innerHTML = "";
 
-                <span class="sample-badge">
-                    Demo Data
-                </span>
+    if (data.length === 0) {
 
-            </header>
+        container.textContent = "No sample records found.";
 
-            <!-- Filters -->
+        return;
 
-            <section class="filters">
+    }
 
-                <div class="filter-group">
+    const groups = groupByOccupation(data);
 
-                    <label for="province">
-                        Province
-                    </label>
+    const chartData = groups.map(group => ({
+        title: group.title,
+        value: type === "jobs"
+            ? group.jobs
+            : group.salary / group.count
+    }));
 
-                    <select id="province">
-                        <option value="all">
-                            All Provinces
-                        </option>
+    const maxValue = Math.max(
+        ...chartData.map(item => item.value)
+    );
 
-                        <option value="ontario">
-                            Ontario
-                        </option>
+    chartData.forEach(item => {
 
-                        <option value="quebec">
-                            Quebec
-                        </option>
+        const percentage = maxValue > 0
+            ? (item.value / maxValue) * 100
+            : 0;
 
-                        <option value="bc">
-                            British Columbia
-                        </option>
+        const row = document.createElement("div");
 
-                        <option value="alberta">
-                            Alberta
-                        </option>
-                    </select>
+        row.className = "chart-row";
 
-                </div>
+        const label = document.createElement("div");
 
-                <div class="filter-group">
+        label.className = "chart-label";
 
-                    <label for="occupation">
-                        Occupation
-                    </label>
+        const title = document.createElement("span");
 
-                    <select id="occupation">
+        title.textContent = item.title;
 
-                        <option value="all">
-                            All Occupations
-                        </option>
+        const value = document.createElement("span");
 
-                        <option value="software">
-                            Software Development
-                        </option>
+        value.textContent = type === "salary"
+            ? formatCurrency(item.value)
+            : item.value.toLocaleString("en-CA");
 
-                        <option value="data">
-                            Data Science
-                        </option>
+        label.append(title, value);
 
-                        <option value="support">
-                            IT Support
-                        </option>
+        const track = document.createElement("div");
 
-                    </select>
+        track.className = "chart-track";
 
-                </div>
+        const bar = document.createElement("div");
 
-                <button id="apply-filters">
-                    Apply Filters
-                </button>
+        bar.className = "chart-bar";
 
-            </section>
+        bar.style.width = percentage + "%";
 
-            <p id="filter-message" aria-live="polite">
-                Showing all sample records.
-            </p>
+        track.appendChild(bar);
 
-            <!-- Statistics Cards -->
+        row.append(label, track);
 
-            <section class="stats-grid">
+        container.appendChild(row);
 
-                <article class="stat-card">
+    });
 
-                    <span class="stat-icon">💼</span>
+}
 
-                    <h3>Job Opportunities</h3>
 
-                    <h2 id="total-jobs">0</h2>
+// Update career table
 
-                    <p>Sample job openings</p>
+function updateTable(data) {
 
-                </article>
+    const table = document.getElementById("career-table");
 
-                <article class="stat-card">
+    table.innerHTML = "";
 
-                    <span class="stat-icon">💰</span>
+    if (data.length === 0) {
 
-                    <h3>Average Salary</h3>
+        const row = table.insertRow();
 
-                    <h2 id="average-salary">$0</h2>
+        const cell = row.insertCell();
 
-                    <p>Annual salary in CAD</p>
+        cell.colSpan = 4;
 
-                </article>
+        cell.textContent = "No sample records found.";
 
-                <article class="stat-card">
+        return;
 
-                    <span class="stat-icon">📈</span>
+    }
 
-                    <h3>Market Growth</h3>
+    data.forEach(item => {
 
-                    <h2 id="market-growth">0%</h2>
+        const row = table.insertRow();
 
-                    <p>Illustrative growth rate</p>
+        row.insertCell().textContent = item.title;
 
-                </article>
+        row.insertCell().textContent = item.location;
 
-                <article class="stat-card">
+        row.insertCell().textContent =
+            formatCurrency(item.salary);
 
-                    <span class="stat-icon">💻</span>
+        row.insertCell().textContent =
+            item.jobs.toLocaleString("en-CA");
 
-                    <h3>Occupations</h3>
+    });
 
-                    <h2 id="occupation-count">0</h2>
+}
 
-                    <p>Occupations in selection</p>
 
-                </article>
+// Refresh the entire dashboard
 
-            </section>
+function updateDashboard(data) {
 
-            <!-- Market Trends -->
+    updateStatistics(data);
 
-            <section class="panel" id="market-trends">
+    updateChart(data, "job-chart", "jobs");
 
-                <h2>Job Opportunities by Occupation</h2>
+    updateChart(data, "salary-chart", "salary");
 
-                <p class="panel-description">
-                    Illustrative job opening distribution
-                </p>
+    updateTable(data);
 
-                <div id="job-chart"></div>
+}
 
-            </section>
 
-            <!-- Salary Overview -->
+// Filter records
 
-            <section class="panel" id="salary-overview">
+function applyFilters() {
 
-                <h2>Salary Overview</h2>
+    const province = document
+        .getElementById("province").value;
 
-                <p class="panel-description">
-                    Sample annual salary comparison
-                </p>
+    const occupation = document
+        .getElementById("occupation").value;
 
-                <div id="salary-chart"></div>
+    const filteredData = careerData.filter(item => {
 
-            </section>
+        const provinceMatch =
+            province === "all" ||
+            item.province === province;
 
-            <!-- Career Table -->
+        const occupationMatch =
+            occupation === "all" ||
+            item.occupation === occupation;
 
-            <section class="panel" id="career-overview">
+        return provinceMatch && occupationMatch;
 
-                <h2>Career Opportunities</h2>
+    });
 
-                <div class="table-wrapper">
+    updateDashboard(filteredData);
 
-                    <table>
+    document.getElementById("filter-message")
+        .textContent =
+        `Showing ${filteredData.length} sample records.`;
 
-                        <thead>
-                            <tr>
-                                <th>Occupation</th>
-                                <th>Province</th>
-                                <th>Annual Salary</th>
-                                <th>Job Openings</th>
-                            </tr>
-                        </thead>
+}
 
-                        <tbody id="career-table">
-                        </tbody>
 
-                    </table>
+// Initialize dashboard
 
-                </div>
+document.addEventListener("DOMContentLoaded", function () {
 
-            </section>
+    updateDashboard(careerData);
 
-            <!-- AI Career Guide -->
+    document.getElementById("apply-filters")
+        .addEventListener("click", applyFilters);
 
-            <section class="panel" id="ai-guide">
+    console.log("CareerIQ dashboard loaded successfully!");
 
-                <h2>AI Career Guide</h2>
-
-                <p class="panel-description">
-                    Personalized career recommendations
-                    will be available after our AI model
-                    and backend are implemented.
-                </p>
-
-            </section>
-
-            <footer>
-                CareerIQ | Development Dashboard
-                <br>
-                All statistics are fictional demonstration data.
-            </footer>
-
-        </main>
-
-    </div>
-
-</body>
-</html>
+});

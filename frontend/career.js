@@ -1,4 +1,4 @@
-﻿// CareerIQ Career Exploration
+// CareerIQ Career Exploration
 // Illustrative occupational profiles.
 // Requirements vary by employer and location.
 

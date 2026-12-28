@@ -1,175 +1,240 @@
-﻿
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="CareerIQ is a Canadian career intelligence platform.">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <title>CareerIQ | Career Intelligence</title>
+    <meta name="description"
+          content="CareerIQ is a Canadian career intelligence platform designed to support informed career decisions.">
+
+    <title>CareerIQ | Canadian Career Intelligence</title>
 
     <link rel="stylesheet" href="style.css">
+
     <script src="script.js" defer></script>
+
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
-    <header>
-        <nav class="navbar">
+    <header class="navbar">
 
-            <a href="index.html" class="logo">
-                Career<span>IQ</span>
+        <a href="index.html" class="logo">
+            Career<span>IQ</span>
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Toggle navigation"
+            aria-controls="nav-links"
+            aria-expanded="false">
+            Menu
+        </button>
+
+        <nav class="nav-links" id="nav-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="pages/dashboard.html">
+                Dashboard
             </a>
 
-            <button class="menu-toggle"
-                    id="menu-toggle"
-                    aria-label="Toggle navigation"
-                    aria-controls="nav-links"
-                    aria-expanded="false">
-                &#9776;
-            </button>
+            <a href="pages/salary.html">
+                Salary Insights
+            </a>
 
-            <div class="nav-links" id="nav-links">
-                <a href="index.html">Home</a>
-                <a href="#features">Insights</a>
-                <a href="#about">About</a>
-                <a href="#features" class="nav-button">
-                    Get Started
-                </a>
-            </div>
+            <a href="pages/career.html">
+                Explore Careers
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+            <a href="pages/dashboard.html"
+               class="nav-button">
+                Get Started
+            </a>
 
         </nav>
+
     </header>
 
     <main>
 
-        <!-- Hero Section -->
         <section class="hero">
 
             <p class="tagline">
-                AI-POWERED CANADIAN CAREER INTELLIGENCE
+                CANADIAN CAREER INTELLIGENCE PLATFORM
             </p>
 
             <h1>
-                Your future career.
-                <br>
+                Your future career.<br>
                 <span>Powered by data.</span>
             </h1>
 
             <p class="hero-description">
-                Explore Canadian employment trends,
-                discover in-demand skills and make
-                smarter career decisions.
+                Explore employment trends, compare salaries,
+                identify essential skills and make informed
+                career decisions.
             </p>
 
             <div class="hero-buttons">
-                <a href="#features" class="primary-button">
+
+                <a href="pages/dashboard.html"
+                   class="primary-button">
                     Explore Career Insights
                 </a>
 
-                <a href="#about" class="secondary-button">
+                <a href="#about"
+                   class="secondary-button">
                     Learn More
                 </a>
+
             </div>
+
+            <p class="development-notice">
+                Development preview. Currently using
+                illustrative demonstration data.
+            </p>
 
         </section>
 
-        <!-- Features Section -->
         <section class="features" id="features">
 
             <h2>Discover Your Career Potential</h2>
 
             <p class="section-description">
-                Our planned tools for understanding
-                the Canadian job market.
+                A centralized platform for exploring career
+                opportunities and understanding the job market.
             </p>
 
             <div class="feature-grid">
 
                 <article class="feature-card">
-                    <div class="feature-icon">ðŸ“Š</div>
+
+                    <span class="feature-number">01</span>
 
                     <h3>Market Trends</h3>
 
                     <p>
-                        Explore employment trends,
-                        growing industries and
-                        in-demand occupations.
+                        Explore employment patterns,
+                        occupational comparisons and
+                        regional market indicators.
                     </p>
 
-                    <span class="feature-status">
-                        Coming Soon
-                    </span>
+                    <a href="pages/dashboard.html#market-trends"
+                       class="feature-status">
+                        View Market Trends
+                    </a>
+
                 </article>
 
                 <article class="feature-card">
-                    <div class="feature-icon">ðŸ’°</div>
 
-                    <h3>Salary Insights</h3>
+                    <span class="feature-number">02</span>
+
+                    <h3>Salary Intelligence</h3>
 
                     <p>
-                        Compare salaries across
-                        occupations, industries
-                        and Canadian provinces.
+                        Compare salary information across
+                        occupations, provinces and
+                        experience levels.
                     </p>
 
-                    <span class="feature-status">
-                        Coming Soon
-                    </span>
+                    <a href="pages/salary.html"
+                       class="feature-status">
+                        Explore Salaries
+                    </a>
+
                 </article>
 
                 <article class="feature-card">
-                    <div class="feature-icon">ðŸ¤–</div>
+
+                    <span class="feature-number">03</span>
+
+                    <h3>Career Exploration</h3>
+
+                    <p>
+                        Discover occupational profiles,
+                        essential skills, qualifications
+                        and potential career pathways.
+                    </p>
+
+                    <a href="pages/career.html"
+                       class="feature-status">
+                        Explore Careers
+                    </a>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <span class="feature-number">04</span>
 
                     <h3>AI Career Guide</h3>
 
                     <p>
-                        Discover career paths based
-                        on your skills, education
-                        and professional interests.
+                        Planned personalized career
+                        recommendations based on skills,
+                        education and employment data.
                     </p>
 
-                    <span class="feature-status">
-                        Coming Soon
+                    <span class="feature-status pending-status">
+                        In Development
                     </span>
+
                 </article>
 
             </div>
 
         </section>
 
-        <!-- About Section -->
         <section class="about" id="about">
 
             <h2>About CareerIQ</h2>
 
             <p>
-                CareerIQ is a career intelligence
-                platform under development. Our goal
-                is to combine Canadian labour market
-                data, artificial intelligence and
-                machine learning to help people make
-                informed career decisions.
+                CareerIQ is a full-stack career intelligence
+                project combining web development, data
+                analytics and artificial intelligence.
+            </p>
+
+            <p>
+                The platform is being developed to help users
+                explore the Canadian employment landscape
+                through interactive dashboards, occupational
+                profiles and statistical analysis.
+            </p>
+
+            <p>
+                Current datasets are fictional or illustrative.
+                Official employment data and machine learning
+                capabilities will be integrated in later
+                development stages.
             </p>
 
         </section>
 
     </main>
 
-    <!-- Footer -->
     <footer>
+
         <p>
-            &copy; <span id="year">2026</span>
-            CareerIQ. All rights reserved.
+            Copyright <span id="year"></span> CareerIQ.
+            All rights reserved.
         </p>
 
-        <p>Data. Intelligence. Opportunity.</p>
+        <p>Canadian Career Intelligence Platform</p>
+
     </footer>
 
 </body>
+
 </html>
-
-
-

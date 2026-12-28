@@ -1,51 +1,77 @@
+// CareerIQ Landing Page
 
-// ==================================
-// CareerIQ JavaScript
-// ==================================
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    console.log("CareerIQ loaded successfully!");
-
-    // Automatically update the footer year
+document.addEventListener("DOMContentLoaded", () => {
 
     const year = document.getElementById("year");
+
+    const menuToggle =
+        document.getElementById("menu-toggle");
+
+    const navLinks =
+        document.getElementById("nav-links");
 
     if (year) {
         year.textContent = new Date().getFullYear();
     }
 
-    // Mobile navigation menu
+    function closeMenu() {
 
-    const menuToggle = document.getElementById("menu-toggle");
-    const navLinks = document.getElementById("nav-links");
+        navLinks.classList.remove("active");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        menuToggle.textContent = "Menu";
+
+    }
 
     if (menuToggle && navLinks) {
 
-        menuToggle.addEventListener("click", function () {
+        menuToggle.addEventListener("click", () => {
 
-            const isOpen = navLinks.classList.toggle("active");
+            const isOpen =
+                navLinks.classList.toggle("active");
 
-            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuToggle.textContent =
+                isOpen ? "Close" : "Menu";
+
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", closeMenu);
 
         });
 
-        // Close mobile menu after selecting a link
+        document.addEventListener("keydown", event => {
 
-        const links = navLinks.querySelectorAll("a");
+            if (event.key === "Escape") {
 
-        links.forEach(function (link) {
+                const wasOpen =
+                    navLinks.classList.contains("active");
 
-            link.addEventListener("click", function () {
+                closeMenu();
 
-                navLinks.classList.remove("active");
+                if (wasOpen) {
+                    menuToggle.focus();
+                }
 
-                menuToggle.setAttribute("aria-expanded", "false");
-
-            });
+            }
 
         });
+
+        window.matchMedia("(max-width: 900px)")
+            .addEventListener("change", closeMenu);
 
     }
+
+    console.log("CareerIQ loaded successfully!");
 
 });
