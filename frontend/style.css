@@ -393,3 +393,43 @@ footer p + p {
     }
 
 }
+
+/* AUTH NAV START */
+
+.nav-links .nav-login {
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 7px;
+    color: var(--text);
+}
+
+.nav-links .nav-login:hover {
+    border-color: var(--accent);
+}
+
+@media (min-width: 901px) and (max-width: 1250px) {
+
+    .navbar {
+        padding: 18px 3%;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .nav-links .nav-login,
+    .nav-links .nav-button {
+        text-align: center;
+    }
+
+}
+
+/* AUTH NAV END */

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Create your CareerIQ account.">
+
+    <title>Create Account | CareerIQ</title>
+
+    <link rel="stylesheet" href="../auth.css">
+
+    <script src="../auth.js" defer></script>
+
+</head>
+
+<body>
+
+<header class="auth-header">
+
+    <a href="../index.html" class="logo">
+        Career<span>IQ</span>
+    </a>
+
+    <a href="../index.html" class="home-link">
+        Back to Home
+    </a>
+
+</header>
+
+<main class="auth-layout">
+
+    <section class="auth-introduction">
+
+        <p class="eyebrow">
+            YOUR PROFESSIONAL FUTURE
+        </p>
+
+        <h1>
+            Start your next
+            <span>career journey.</span>
+        </h1>
+
+        <p class="intro-description">
+            CareerIQ is designed to help you understand
+            the Canadian employment landscape and
+            make informed career decisions.
+        </p>
+
+        <ul class="benefit-list">
+
+            <li>Explore different career opportunities</li>
+            <li>Compare occupational salary information</li>
+            <li>Identify relevant professional skills</li>
+            <li>Prepare for future personalized insights</li>
+
+        </ul>
+
+        <a href="career.html" class="guest-link">
+            Explore career profiles
+        </a>
+
+    </section>
+
+    <section class="auth-card">
+
+        <div class="card-heading">
+
+            <h2>Create your account</h2>
+
+            <p>Start exploring your career potential.</p>
+
+        </div>
+
+        <div class="development-banner">
+
+            <strong>Development Preview</strong>
+
+            <p>
+                This form validates sample information only.
+                No account or password will be stored.
+            </p>
+
+        </div>
+
+        <form id="register-form" novalidate>
+
+            <div class="form-group">
+
+                <label for="register-name">
+                    Full name
+                </label>
+
+                <input
+                    type="text"
+                    id="register-name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    maxlength="100"
+                    aria-describedby="register-name-error"
+                    required>
+
+                <p class="field-error"
+                   id="register-name-error"></p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="register-email">
+                    Email address
+                </label>
+
+                <input
+                    type="email"
+                    id="register-email"
+                    name="email"
+                    placeholder="name@example.com"
+                    autocomplete="email"
+                    aria-describedby="register-email-error"
+                    required>
+
+                <p class="field-error"
+                   id="register-email-error"></p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="register-password">
+                    Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="register-password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        aria-describedby="password-requirements register-password-error"
+                        required>
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        data-password-target="register-password"
+                        aria-controls="register-password"
+                        aria-pressed="false">
+                        Show
+                    </button>
+
+                </div>
+
+                <div class="strength-container">
+
+                    <div
+                        class="strength-track"
+                        id="strength-meter"
+                        role="progressbar"
+                        aria-label="Password strength estimate"
+                        aria-valuemin="0"
+                        aria-valuemax="5"
+                        aria-valuenow="0">
+
+                        <div id="strength-bar"></div>
+
+                    </div>
+
+                    <p id="strength-label"
+                       aria-live="polite">
+                        Password strength: Not entered
+                    </p>
+
+                </div>
+
+                <ul
+                    class="password-requirements"
+                    id="password-requirements">
+
+                    <li data-rule="length">
+                        At least 15 characters
+                    </li>
+
+                    <li data-rule="lowercase">
+                        Lowercase letters
+                    </li>
+
+                    <li data-rule="uppercase">
+                        Uppercase letters
+                    </li>
+
+                    <li data-rule="number">
+                        Numbers
+                    </li>
+
+                    <li data-rule="symbol">
+                        Special characters
+                    </li>
+
+                </ul>
+
+                <p class="field-hint">
+                    Use at least 15 characters.
+                    Other indicators are optional suggestions.
+                </p>
+
+                <p class="field-error"
+                   id="register-password-error"></p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="confirm-password">
+                    Confirm password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirmPassword"
+                        placeholder="Re-enter your password"
+                        autocomplete="new-password"
+                        aria-describedby="confirm-password-error"
+                        required>
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        data-password-target="confirm-password"
+                        aria-controls="confirm-password"
+                        aria-pressed="false">
+                        Show
+                    </button>
+
+                </div>
+
+                <p class="field-error"
+                   id="confirm-password-error"></p>
+
+            </div>
+
+            <button type="submit" class="submit-button">
+                Create account
+            </button>
+
+            <div
+                id="register-message"
+                class="form-message"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+        </form>
+
+        <div class="auth-switch">
+
+            <p>
+                Already have an account?
+                <a href="login.html">Sign in</a>
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="auth-footer">
+
+    <p>
+        Copyright <span data-year></span> CareerIQ.
+        All rights reserved.
+    </p>
+
+    <p>Canadian Career Intelligence Platform</p>
+
+</footer>
+
+</body>
+
+</html>
